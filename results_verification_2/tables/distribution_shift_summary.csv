@@ -1,0 +1,5 @@
+solver,distribution_regime,mean_gap,median_gap,mean_runtime,feasibility_rate,instances
+logistic_regression,in_distribution,2.5330654353860678,1.1393504177227072,0.0010005374970205594,1.0,8
+logistic_regression,out_of_distribution,9.112644372030507,6.713178294573643,0.000865549998707138,1.0,8
+random_forest,in_distribution,3.471889072752783,2.3831315122500705,0.006007887499436038,1.0,8
+random_forest,out_of_distribution,9.68791318923481,7.551887971992999,0.00584487499872921,1.0,8
