@@ -24,3 +24,18 @@ def test_adversarial_instance_causes_ratio_greedy_gap() -> None:
     greedy = solve_ratio_greedy(instance)
     optimal = solve_dp(instance)
     assert greedy.total_value < optimal.total_value
+
+
+def test_ratio_repair_reports_metadata_counters() -> None:
+    instance = generate_instance(GenerationConfig(family="adversarial", n_items=10, seed=4))
+    repaired = solve_ratio_greedy_repair(instance)
+
+    assert "repair_used" in repaired.metadata
+    assert "swaps_applied" in repaired.metadata
+    assert "additions_applied" in repaired.metadata
+
+    swaps = repaired.metadata["swaps_applied"]
+    additions = repaired.metadata["additions_applied"]
+    assert isinstance(swaps, int) and swaps >= 0
+    assert isinstance(additions, int) and additions >= 0
+    assert repaired.metadata["repair_used"] == (swaps > 0 or additions > 0)
